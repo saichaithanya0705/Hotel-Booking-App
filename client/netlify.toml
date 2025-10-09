@@ -3,6 +3,11 @@
   publish = "/dist"
   command = "yarn build"
 
+[build.environment]
+  # Disable secrets scanning for Vite environment variables
+  # These are meant to be public and embedded in the frontend bundle
+  SECRETS_SCAN_ENABLED = "false"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
