@@ -12,7 +12,7 @@ exports.createBookings = async (req, res) => {
       place,
       checkIn,
       checkOut,
-      numOfGuests,
+      numberOfGuests: numOfGuests || 1,
       name,
       phone,
       price,
@@ -22,6 +22,30 @@ exports.createBookings = async (req, res) => {
       booking,
     });
   } catch (err) {
+    res.status(500).json({
+      message: 'Internal server error',
+      error: err,
+    });
+  }
+};
+
+// Get a single booking by ID
+exports.getBookingById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const booking = await Booking.findById(id).populate('place');
+
+    if (!booking) {
+      return res.status(404).json({
+        success: false,
+        message: 'Booking not found',
+      });
+    }
+
+    res.status(200).json(booking);
+  } catch (err) {
+    console.error('Error fetching booking:', err);
     res.status(500).json({
       message: 'Internal server error',
       error: err,
